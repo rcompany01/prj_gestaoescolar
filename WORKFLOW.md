@@ -2,11 +2,11 @@
 
 ## Branches
 
-- **master**: Produção estável. Só recebe tags de release.
+- **main**: Produção estável. Só recebe tags de release.
 - **develop**: Desenvolvimento contínuo. Integração de features.
 - **feature/xyz**: Features isoladas a partir de `develop`.
 - **bugfix/xyz**: Correções a partir de `develop`.
-- **hotfix/xyz**: Correções urgentes a partir de `master`.
+- **hotfix/xyz**: Correções urgentes a partir de `main`.
 
 ## Fluxo de Trabalho
 
@@ -56,14 +56,14 @@ git pull origin develop
 git checkout -b release/v1.2.0
 # Fazer ajustes finais, atualizar CHANGELOG se houver
 git push -u origin release/v1.2.0
-# Criar PR, merge para master e develop
+# Criar PR, merge para main e develop
 ```
 
 ### 6️⃣ Tag e Release (Produção)
 
 ```bash
-git checkout master
-git pull origin master
+git checkout main
+git pull origin main
 git tag -a v1.2.0 -m "Release v1.2.0 - Descrição breve"
 git push origin v1.2.0
 ```
@@ -77,7 +77,7 @@ GitHub Actions vai:
 
 ### Acionadores:
 
-- **Push/PR para develop ou master**: Roda CI completo
+- **Push/PR para develop ou main**: Roda CI completo
 - **Push de tag `v*`**: Cria release automático
 
 ### Verificações:
@@ -95,12 +95,12 @@ GitHub Actions vai:
 ## Hotfix (Emergência)
 
 ```bash
-git checkout master
-git pull origin master
+git checkout main
+git pull origin main
 git checkout -b hotfix/problema-critico
 # Fix...
 git push -u origin hotfix/problema-critico
-# PR → master e develop
+# PR → main e develop
 git tag -a v1.1.1 -m "Hotfix urgente"
 git push origin v1.1.1
 ```
@@ -117,4 +117,4 @@ feat! → v2.0.0 (MAJOR - breaking change)
 
 ---
 
-**Resumo**: `feature → PR → develop → release branch → master → tag → release automático`
+**Resumo**: `feature → PR → develop → release branch → main → tag → release automático`

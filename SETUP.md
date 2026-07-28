@@ -20,9 +20,9 @@
 ### 1. Primeiro Push
 
 ```bash
-# Na branch master
-git checkout master
-git push -u origin master
+# Na branch main
+git checkout main
+git push -u origin main
 
 # Criar primeira tag
 git tag -a v1.0.0-alpha.1 -m "Versão alpha inicial"
@@ -77,7 +77,7 @@ Na página do repositório GitHub:
 
 **Settings → Branches → Branch Protection Rules**
 
-Para `master`:
+Para `main`:
 - ✓ Require status checks to pass
 - ✓ Require code reviews (1-2)
 - ✓ Require branches to be up to date
@@ -123,12 +123,12 @@ git add VERSION
 git commit -m "chore: bump version to 1.0.0"
 git push origin develop
 
-# Para master
-git checkout master
-git pull origin master
+# Para main
+git checkout main
+git pull origin main
 git merge develop
 git tag -a v1.0.0 -m "Release v1.0.0"
-git push origin master v1.0.0
+git push origin main v1.0.0
 ```
 
 GitHub Actions automaticamente:
@@ -140,8 +140,8 @@ GitHub Actions automaticamente:
 
 | Workflow | Trigger | Ação |
 |----------|---------|------|
-| `ci-backend.yml` | Push/PR para develop/master | Lint, type-check, build, test |
-| `ci-frontend.yml` | Push/PR para develop/master | Lint, type-check, build, test |
+| `ci-backend.yml` | Push/PR para develop/main | Lint, type-check, build, test |
+| `ci-frontend.yml` | Push/PR para develop/main | Lint, type-check, build, test |
 | `validate-commits.yml` | PR aberto | Valida Conventional Commits |
 | `release.yml` | Tag `v*` criada | Cria release automático |
 
@@ -162,10 +162,10 @@ GitHub Actions automaticamente:
 - Use `git log --oneline` para ver commits
 - Use `git tag` para listar tags
 - Use `git show v1.0.0` para ver detalhes de uma tag
-- Sempre faça PR para develop antes de master
+- Sempre faça PR para develop antes de main
 - Master só recebe merges de release branches
 
 ---
 
 **Status**: ✅ Versionamento e CI/CD configurado  
-**Próximo**: Fazer primeiro push de master e criar tag inicial
+**Próximo**: Fazer primeiro push de main e criar tag inicial
