@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-Process npm -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Process node -ErrorAction SilentlyContinue)",
+      "PowerShell(Start-Process -NoNewWindow -FilePath \"E:\\\\Program Files\\\\nodejs\\\\node.exe\" -ArgumentList \"D:\\\\docs_rafael\\\\docs_CloudeCode\\\\prjGestaoEscolar\\\\backend\\\\quick-start.js\")",
+      "PowerShell($env:PATH = \"E:\\\\Program Files\\\\nodejs;$env:PATH\"; cd \"D:\\\\docs_rafael\\\\docs_CloudeCode\\\\prjGestaoEscolar\\\\frontend\"; Start-Process -NoNewWindow -FilePath \"E:\\\\Program Files\\\\nodejs\\\\npm.cmd\" -ArgumentList \"run\", \"dev\"; Start-Sleep -Seconds 4)",
+      "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('quick-start.js','utf8'\\).length ? '{}' : '{}'\\)\")",
+      "Bash(node --check quick-start.js)",
+      "PowerShell(& \"E:\\\\Program Files\\\\nodejs\\\\node.exe\" --check \"D:\\\\docs_rafael\\\\docs_CloudeCode\\\\prjGestaoEscolar\\\\backend\\\\quick-start.js\")",
+      "PowerShell(if \\($?\\) { \"Syntax OK\" })",
+      "Bash(curl -s http://localhost:3001/health)",
+      "Bash(curl -s http://localhost:5173 -o /dev/null -w \"%{http_code}\")",
+      "Bash(node -e ' *)"
+    ]
+  }
+}
